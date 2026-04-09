@@ -1,0 +1,75 @@
+<html>
+  <head>
+    <title>INST377 - Lab 4</title>
+    <link rel="stylesheet" href="lab4.css" />
+  </head>
+
+  <body>
+    <h1 id="main-heading">INST377 - Lab 4</h1>
+
+    <!-- Main content area -->
+    <div class="main-container">
+      <div class="content-area">
+        <!-- <div class="content"> -->
+
+        <!-- Name form -->
+        <form name="nameField" id="nameField" class="content">
+          <label for="name">Name:</label>
+          <input type="text" id="name" required />
+
+          <button type="button" onclick="alertMe()">Alert Me</button>
+        </form>
+
+        <!-- Change Color -->
+        <div class="content">
+          <button onclick="changeColor()">Change Color</button>
+        </div>
+
+        <!-- Text Tester -->
+        <form name="textTester" id="textTest" class="content">
+          <label for="textbox">Text Tester:</label>
+          <input type="text" id="textbox" />
+          <button onclick="textTest()">Validate Text</button>
+        </form>
+
+        <!-- Add Text Section -->
+        <div class="content">
+          <button onclick="addText()" id="addingText">Add Text</button>
+        </div>
+        <!-- </div> -->
+      </div>
+    </div>
+
+    <!-- Javascript -->
+    <script type="text/Javascript">
+
+      function alertMe() {
+          if (document.nameField.name.value.trim() == '') {
+              return false;
+          } else {
+              alert('Hi ' + document.nameField.name.value + '!');
+          }
+      }
+
+      function changeColor() {
+          if (document.body.style.backgroundColor == 'rgb(255, 219, 156)') {
+              document.body.style.backgroundColor = 'rgb(179, 255, 158)';
+          } else {
+              document.body.style.backgroundColor = 'rgb(255, 219, 156)';
+          }
+      }
+
+      function textTest() {
+          var validation = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+/;
+          if (validation.test(document.textTester.textbox.value)) {
+              alert("Who do you think are are???");
+          }
+      }
+
+      function addText() {
+          const title = document.getElementById('main-heading');
+          title.innerText += " - Adding Text";
+      }
+    </script>
+  </body>
+</html>
